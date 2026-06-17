@@ -1,0 +1,5 @@
+pandas
+pymongo
+requests
+tensorflow>=2.12.0
+scikit-learn

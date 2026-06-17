@@ -1,0 +1,128 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import AdminBreadcrumb from "../../../components/AdminBreadcrumb";
+import GenresAPI from "../../../api/content-comics-api/GenresAPI";
+
+function CreateGenre() {
+  const navigate = useNavigate();
+
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [status, setStatus] = useState("show");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e?.preventDefault();
+
+    if (!name.trim()) {
+      toast.error("Vui lòng nhập tên thể loại!");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await GenresAPI.create({ name, description, status });
+      toast.success("Tạo thể loại thành công!");
+      navigate("/content-comics/genres");
+      setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100);
+    } catch (error) {
+      const message =
+        error.response?.data?.message ||
+        "Tạo thể loại thất bại, vui lòng thử lại!";
+      toast.error(message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="bg-slate-100">
+      <AdminBreadcrumb
+        items={[
+          { label: "Danh sách thể loại", to: "/content-comics/genres" },
+          { label: "Thêm thể loại" },
+        ]}
+      />
+
+      <div className="grid grid-cols-12 gap-6">
+        {/* LEFT SIDE */}
+        <div className="col-span-8 bg-white p-6 rounded-xl shadow-sm">
+          <h2 className="text-lg font-semibold mb-6">Thêm thể loại mới</h2>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Tên thể loại */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Tên thể loại <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Nhập tên thể loại..."
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                required
+              />
+            </div>
+
+            {/* Trạng thái */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Trạng thái <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              >
+                <option value="show">Hiển thị</option>
+                <option value="hide">Ẩn</option>
+              </select>
+            </div>
+
+            {/* Mô tả */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Mô tả
+              </label>
+              <textarea
+                rows="3"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Nhập mô tả thể loại..."
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              />
+            </div>
+          </form>
+        </div>
+
+        {/* RIGHT SIDE */}
+        <div className="col-span-4 space-y-6">
+          <div className="bg-white rounded-xl shadow-sm p-5">
+            <h3 className="font-semibold mb-4 text-gray-700">Hành động</h3>
+
+            <div className="flex gap-3">
+              <button
+                onClick={handleSubmit}
+                disabled={submitting}
+                className="flex-1 flex items-center justify-center bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-2.5 rounded-lg text-sm font-medium"
+              >
+                {submitting ? "Đang tạo..." : "Lưu dữ liệu"}
+              </button>
+
+              <Link
+                to="/content-comics/genres"
+                className="flex-1 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-gray-700 py-2.5 rounded-lg text-sm font-medium border"
+              >
+                Quay lại
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default CreateGenre;

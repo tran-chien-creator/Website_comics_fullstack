@@ -1,0 +1,56 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+.env
+.env.*
+.DS_Store
+.vscode/
+coverage/
+logs/
+*.log
+*.local
+*.tmp
+*.temp
+
+# Backend dependencies
+back-end/node_modules/
+back-end/package-lock.json
+
+# Frontend dependencies
+front-end/node_modules/
+front-end/apps/admin-comic/node_modules/
+front-end/apps/client-comic/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.egg-info/
+.env
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE files
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Misc
+*.log
+*.cache
+*.tmp
+*.temp
+
+# VS Code
+.vscode/
